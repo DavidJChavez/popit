@@ -45,6 +45,8 @@
     </div>
   }
 
+  <canvas #confettiCanvas class="pointer-events-none absolute inset-0 z-40 h-full w-full"></canvas>
+
   <div class="absolute inset-0 z-10 flex items-center justify-center px-4 pb-6 pt-20 sm:px-6">
     <div
       class="flex h-[min(80vh,92vw)] w-[min(80vh,92vw)] shrink-0 flex-col rounded-[2rem] border-8 border-white/80 bg-white/40 p-3 shadow-2xl backdrop-blur-sm sm:p-4"
@@ -60,7 +62,7 @@
             class="touch-manipulation appearance-none border-none bg-transparent p-1 outline-none focus:outline-none"
             [class]="bubbleClass(rowForBubble($index), isPopped)"
             [disabled]="isPopped"
-            (click)="onBubbleClick($index)"
+            (pointerdown)="onBubbleClick($index)"
           ></button>
         }
       </div>
