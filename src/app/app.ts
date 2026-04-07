@@ -7,7 +7,11 @@ const POP_MP3 = '/pop.mp3';
   selector: 'app-root',
   imports: [],
   templateUrl: './app.html',
-  styleUrl: './app.css'
+  styleUrl: './app.css',
+  host: {
+    '(touchmove)': '$event.preventDefault()',
+    '(contextmenu)': '$event.preventDefault()',
+  }
 })
 export class App {
   protected readonly sizeIndex = signal(1);
@@ -59,18 +63,19 @@ export class App {
 
   protected bubbleClass(row: number, popped: boolean): string {
     const grad = this.rowColors[row % this.rowColors.length];
-    const base =
-      `relative aspect-square w-full max-w-full rounded-full bg-gradient-to-b ${grad} ` +
-      'shadow-[inset_0_-6px_0_rgba(0,0,0,0.12),0_8px_0_rgba(0,0,0,0.08)] ' +
-      'transition-[transform,box-shadow,filter] duration-150 ease-out active:scale-95 ' +
-      'focus:outline-none focus-visible:ring-4 focus-visible:ring-white/80';
     if (popped) {
       return (
-        `${base} scale-95 brightness-95 ` +
-        'shadow-[inset_0_4px_8px_rgba(0,0,0,0.35),0_2px_0_rgba(0,0,0,0.06)] translate-y-1'
+        'aspect-square w-full max-w-full rounded-full ' +
+        'transition-[transform,opacity] duration-200 ease-in ' +
+        'scale-0 opacity-0'
       );
     }
-    return base;
+    return (
+      `aspect-square w-full max-w-full rounded-full bg-gradient-to-b ${grad} ` +
+      'shadow-[inset_0_-6px_0_rgba(0,0,0,0.12),0_8px_0_rgba(0,0,0,0.08)] ' +
+      'transition-[transform,opacity] duration-200 ease-out ' +
+      'active:scale-90'
+    );
   }
 
   protected onBubbleClick(flatIndex: number): void {
@@ -87,7 +92,7 @@ export class App {
       const n = this.gridN();
       window.setTimeout(() => {
         this.popped.set(Array.from({ length: n * n }, () => false));
-      }, 320);
+      }, 500);
     }
   }
 

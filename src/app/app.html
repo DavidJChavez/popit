@@ -1,12 +1,12 @@
 <div
-  class="relative min-h-dvh overflow-hidden bg-gradient-to-br from-sky-200 via-fuchsia-100 to-amber-200"
+  class="fixed inset-0 overflow-hidden bg-gradient-to-br from-sky-200 via-fuchsia-100 to-amber-200"
   (click)="settingsOpen() && closeSettings()"
 >
   <div class="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_30%_20%,rgba(255,255,255,0.35),transparent_55%)]"></div>
 
   <button
     type="button"
-    class="absolute right-4 top-4 z-20 flex size-14 items-center justify-center rounded-2xl bg-white/70 text-slate-700 shadow-lg backdrop-blur-md transition hover:bg-white/90 active:scale-95 focus:outline-none focus-visible:ring-4 focus-visible:ring-white"
+    class="absolute right-4 top-4 z-20 flex size-14 items-center justify-center rounded-2xl bg-white/70 text-slate-700 shadow-lg backdrop-blur-md transition active:scale-95 focus:outline-none"
     (click)="$event.stopPropagation(); toggleSettings()"
     aria-label="Tamaño"
   >
@@ -25,7 +25,7 @@
       @for (n of [4, 5, 6]; track n; let i = $index) {
         <button
           type="button"
-          class="flex h-16 w-20 items-center justify-center rounded-2xl border-4 transition active:scale-95 focus:outline-none focus-visible:ring-4 focus-visible:ring-sky-300"
+          class="flex h-16 w-20 items-center justify-center rounded-2xl border-4 transition active:scale-95 focus:outline-none"
           [class.border-sky-500]="sizeIndex() === i"
           [class.bg-sky-50]="sizeIndex() === i"
           [class.border-transparent]="sizeIndex() !== i"
@@ -45,7 +45,7 @@
     </div>
   }
 
-  <div class="relative z-10 flex min-h-dvh items-center justify-center px-4 pb-6 pt-24 sm:px-6">
+  <div class="absolute inset-0 z-10 flex items-center justify-center px-4 pb-6 pt-20 sm:px-6">
     <div
       class="flex h-[min(80vh,92vw)] w-[min(80vh,92vw)] shrink-0 flex-col rounded-[2rem] border-8 border-white/80 bg-white/40 p-3 shadow-2xl backdrop-blur-sm sm:p-4"
     >
@@ -57,8 +57,9 @@
         @for (isPopped of popped(); track $index) {
           <button
             type="button"
-            class="touch-manipulation p-1"
+            class="touch-manipulation appearance-none border-none bg-transparent p-1 outline-none focus:outline-none"
             [class]="bubbleClass(rowForBubble($index), isPopped)"
+            [disabled]="isPopped"
             (click)="onBubbleClick($index)"
           ></button>
         }
